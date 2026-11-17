@@ -1,0 +1,26 @@
+export const mockWeather = {
+  location: "London, UK",
+  updatedAt: "Today, Oct 18 5:10",
+  currentTemp: 16,
+  condition: "Cloudy",
+  highTemp: 17,
+  lowTemp: 10,
+  rainChanceTime: "23:00",
+  rainChanceLabel: "Slight chance/nof rain",
+  windSpeed: 14,
+  windUnit: "km/h",
+  windLabel: "Gentle breeze now",
+  uvIndex: 2,
+  uvLabel: "Low sunburn risk today",
+  hourly: [
+    { time: "05:00 AM", temp: 23, condition: "sunny" },
+    { time: "06:00 AM", temp: 20, condition: "partly-cloudy" },
+    { time: "07:00 AM", temp: 25, condition: "storm" },
+    { time: "08:00 AM", temp: 26, condition: "cloudy" },
+  ],
+  tomorrow: {
+    high: 17,
+    low: 10,
+    condition: "Light Rain Showers",
+  },
+};
