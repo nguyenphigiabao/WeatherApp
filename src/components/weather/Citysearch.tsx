@@ -67,7 +67,7 @@ export default function CitySearch({
     body = (
       <View style={styles.messageBox}>
         <Feather name="wifi-off" size={36} color="#FFFFFF" />
-        <Text style={styles.messageTitle}>Couldn't search right now</Text>
+        <Text style={styles.messageTitle}>Couldn&apos;t search right now</Text>
         <Text style={styles.messageText}>
           Check your internet connection and try again.
         </Text>
@@ -82,7 +82,7 @@ export default function CitySearch({
         <Feather name="map-pin" size={36} color="#FFFFFF" />
         <Text style={styles.messageTitle}>No locations found</Text>
         <Text style={styles.messageText}>
-          We couldn't find "{trimmed}". Try a different spelling or a nearby city.
+          We couldn&apos;t find &quot;{trimmed}&quot;. Try a different spelling or a nearby city.
         </Text>
       </View>
     );

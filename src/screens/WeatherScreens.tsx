@@ -12,14 +12,12 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import CitySearch from '@/components/weather/Citysearch';
-import CurrentTemperature from '@/components/weather/Currenttemperature';
 import Header from '@/components/weather/Header';
-import HourlyForecast from '@/components/weather/HourlyPrediction';
-import InfoRow from '@/components/weather/Inforow';
-import TomorrowCard from '@/components/weather/TomorrowCard';
+import WeatherDashboard from '@/components/weather/WeatherDashboard';
+import WeatherBackdrop from '@/components/weather/WeatherBackdrop';
 import WeatherStatus from '@/components/weather/WeatherStatus';
 import {
-  WEATHER_GRADIENT,
+  getWeatherPalette,
   WEATHER_GRADIENT_END,
   WEATHER_GRADIENT_START,
 } from '../constants/weather-theme';
@@ -100,20 +98,23 @@ export default function WeatherScreen() {
   }, [locating]);
 
   const weather = state.status === 'success' ? state.data : null;
+  const palette = getWeatherPalette(weather?.conditionIcon, weather?.isDay);
 
   return (
     <View style={styles.flex}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle={palette.dark || searchOpen ? "light-content" : "dark-content"} />
       <LinearGradient
-        colors={WEATHER_GRADIENT}
+        colors={palette.colors}
         start={WEATHER_GRADIENT_START}
         end={WEATHER_GRADIENT_END}
         style={styles.flex}
       >
+        <WeatherBackdrop condition={weather?.conditionIcon ?? 'cloudy'} isDay={weather?.isDay ?? true} />
         <SafeAreaView style={styles.flex}>
-          <View style={styles.hero}>
+          <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
             <Header
               location={formatLocationName(location)}
+              color={palette.text}
               canFavourite={!location.isCurrentLocation}
               isFavourite={isFavorite(location)}
               locating={locating}
@@ -121,43 +122,10 @@ export default function WeatherScreen() {
               onLocatePress={handleLocatePress}
               onSearchPress={() => setSearchOpen(true)}
             />
-
-            {weather ? (
-              <>
-                <CurrentTemperature
-                  updatedAt={weather.updatedAt}
-                  currentTemp={weather.currentTemp}
-                  condition={weather.condition}
-                  conditionIcon={weather.conditionIcon}
-                  highTemp={weather.highTemp}
-                  lowTemp={weather.lowTemp}
-                />
-                <InfoRow
-                  rainChanceTime={weather.rainChanceTime}
-                  rainChanceLabel={weather.rainChanceLabel}
-                  windSpeed={weather.windSpeed}
-                  windUnit={weather.windUnit}
-                  windLabel={weather.windLabel}
-                  uvIndex={weather.uvIndex}
-                  uvLabel={weather.uvLabel}
-                />
-              </>
-            ) : null}
-          </View>
-
-          {weather ? (
-            <View style={styles.sheet}>
-              <ScrollView showsVerticalScrollIndicator={false}>
-                <HourlyForecast hourly={weather.hourly} />
-                <TomorrowCard tomorrow={weather.tomorrow} />
-                <View style={{ height: 40 }} />
-              </ScrollView>
-            </View>
-          ) : state.status === 'error' ? (
-            <WeatherStatus status="error" kind={state.kind} onRetry={reload} />
-          ) : (
-            <WeatherStatus status="loading" />
-          )}
+            {weather ? <WeatherDashboard weather={weather} palette={palette} />
+              : state.status === 'error' ? <WeatherStatus status="error" kind={state.kind} onRetry={reload} />
+              : <WeatherStatus status="loading" />}
+          </ScrollView>
         </SafeAreaView>
       </LinearGradient>
 
@@ -180,17 +148,8 @@ const styles = StyleSheet.create({
   flex: {
     flex: 1,
   },
-  hero: {
-    paddingHorizontal: 22,
-    paddingTop: 8,
-  },
-  sheet: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
-    marginTop: 26,
-    paddingHorizontal: 22,
-    paddingTop: 22,
+  content: {
+    flexGrow: 1, width: '100%', maxWidth: 620, alignSelf: 'center',
+    paddingHorizontal: 20, paddingTop: 14, paddingBottom: 28,
   },
 });
