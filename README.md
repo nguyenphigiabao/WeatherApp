@@ -14,16 +14,16 @@ Screenshots captured on an iPhone. Weather values reflect the data available at 
     <th>Nighttime weather in Tokyo</th>
   </tr>
   <tr>
-    <td align="center"><img src="https://i.postimg.cc/rpDVmL5R/1795248984868-846140286607117484-1383753122617253414-9b452d7d6a418eaae67649070fc8ba93.jpg" width="280" alt="Cloudy weather at the current location, a temperature of 21 degrees, and an hourly forecast starting with Now" /></td>
-    <td align="center"><img src="https://i.postimg.cc/0NzkQq77/1795248984892-846140286607117484-1383753122617253414-2a22cdc8661bba6a52b6c64861288802.jpg" width="280" alt="Tokyo weather with a dark blue background, a moon icon, and a favorite button" /></td>
+    <td align="center"><img src="docs/screenshots/current-weather.jpg" width="280" alt="Cloudy weather at the current location, a temperature of 21 degrees, and an hourly forecast starting with Now" /></td>
+    <td align="center"><img src="docs/screenshots/night-weather.jpg" width="280" alt="Tokyo weather with a dark blue background, a moon icon, and a favorite button" /></td>
   </tr>
   <tr>
     <th>Today's details & tomorrow's forecast</th>
     <th>Search & saved locations</th>
   </tr>
   <tr>
-    <td align="center"><img src="https://i.postimg.cc/Gp4L21v4/1795248984905-846140286607117484-1383753122617253414-2ae0ef1de1823ca54a18fa65e7b4d0c2.jpg" width="280" alt="Cards showing precipitation probability, wind speed, humidity, UV index, and a detailed forecast for tomorrow" /></td>
-    <td align="center"><img src="https://i.postimg.cc/R0WSFzwc/1795248984918-846140286607117484-1383753122617253414-ec5fa59c259ee063f9144e7b39881091.jpg" width="280" alt="Location search screen with saved places including Tokyo, Hanoi, and New York" /></td>
+    <td align="center"><img src="docs/screenshots/weather-details.jpg" width="280" alt="Cards showing precipitation probability, wind speed, humidity, UV index, and a detailed forecast for tomorrow" /></td>
+    <td align="center"><img src="docs/screenshots/saved-locations.jpg" width="280" alt="Location search screen with saved places including Tokyo, Hanoi, and New York" /></td>
   </tr>
 </table>
 
